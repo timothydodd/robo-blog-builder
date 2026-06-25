@@ -1,0 +1,15 @@
+{
+  "title": "Feature Test Post",
+  "slug": "feature-test-post",
+  "status": "published",
+  "created_at": "2026-06-25T14:40:59.161Z",
+  "updated_at": "2026-06-25T14:41:21.467Z",
+  "published_at": "2026-06-25T14:41:21.467Z",
+  "feature_image": "/images/2026/06/ahogb6ugsueuoieqjphyag-9a09071e.jpg",
+  "feature_image_alt": "Sample feature image",
+  "feature_image_caption": "A sample feature image to test the article hero.",
+  "excerpt": "A sample post that exercises the full range of blog features — headings, lists, tables, code blocks, quotes, links, and images.",
+  "tags": ["sample", "markdown"],
+  "featured": true,
+  "content": "This post exists to exercise the full range of features the builder supports. Use it as a reference for how content renders, then delete it when you're done.\n\n## Headings and text formatting {#formatting}\n\nYou can write **bold text**, *italic text*, ***both at once***, `inline code`, and [internal links](/about/) or [external links](https://example.com) that open in a new tab. Here's a footnote-style aside using a horizontal rule below.\n\n---\n\n### A third-level heading {#subsection}\n\nParagraphs flow naturally. This one sits under a level-three heading with a pinned anchor id so deep links keep working across migrations.\n\n## Lists {#lists}\n\nAn unordered list:\n\n- First item\n- Second item with a nested list:\n  - Nested item A\n  - Nested item B\n- Third item\n\nAn ordered list:\n\n1. Install the dependencies\n2. Run the build\n3. Preview the result\n\nA task list:\n\n- [x] Write the post\n- [ ] Proofread it\n- [ ] Publish\n\n## A table {#table}\n\n| Feature       | Supported | Notes                          |\n| ------------- | --------- | ------------------------------ |\n| Headings      | Yes       | With optional `{#anchor}` ids  |\n| Code blocks   | Yes       | Syntax highlighted             |\n| Images        | Yes       | Responsive WEBP variants       |\n| Tables        | Yes       | GitHub-flavored Markdown       |\n\n## Code blocks {#code}\n\nInline code looks like `npm run build`. Fenced blocks carry a language tag for highlighting:\n\n```bash\nnpm install\nnpm run dev\n```\n\n```js\nexport default {\n  contentDir: \"./content\",\n  outDir: \"./site\",\n};\n```\n\n```json\n{\n  \"title\": \"Feature Test Post\",\n  \"status\": \"published\"\n}\n```\n\n## Blockquotes {#quotes}\n\n> Blockquotes are useful for callouts, pull quotes, or highlighting something a reader should not miss.\n>\n> They can span multiple paragraphs.\n\n## Images {#images}\n\nA plain inline image with alt text:\n\n![Sample inline image](/images/2026/06/ahogb6ugsueuoieqjphyag-9a09071e.jpg)\n\n## Wrapping up {#wrap-up}\n\nThat covers the common building blocks of a post. The [RSS feed](/rss.xml) and sitemap update automatically when you build.\n"
+}
