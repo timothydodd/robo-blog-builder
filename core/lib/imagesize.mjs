@@ -38,6 +38,28 @@ export function createImageSizer(contentRoot) {
     return `${base}-${width}w.webp`;
   }
 
+  function socialUrl(src) {
+    const ext = path.extname(src);
+    const base = src.slice(0, -ext.length);
+    return `${base}-og.jpg`;
+  }
+
+  // X/Twitter and some scrapers don't reliably render WEBP card images, so the
+  // `og:image` for a WEBP source needs a JPEG twin. PNG/JPEG sources already
+  // render as cards and are returned unchanged. Returns the JPEG url (queued for
+  // writePendingVariants) or the original src.
+  async function socialImage(src) {
+    if (!src || !RASTER_EXT.test(src)) return src || null;
+    if (!/\.webp$/i.test(src)) return src;
+    const meta = await size(src);
+    if (!meta) return src;
+    const width = Math.min(meta.width, 1200);
+    const url = socialUrl(src);
+    const key = `${src}|og`;
+    if (!pending.has(key)) pending.set(key, { src, width, url, format: "jpeg" });
+    return url;
+  }
+
   async function size(src) {
     if (metaCache.has(src)) return metaCache.get(src);
     const fsPath = toFsPath(src);
@@ -81,10 +103,10 @@ export function createImageSizer(contentRoot) {
       const outFs = path.join(siteImagesDir, relUrl);
       await fs.mkdir(path.dirname(outFs), { recursive: true });
       try {
-        const buf = await sharp(srcFs)
-          .resize({ width: v.width, withoutEnlargement: true })
-          .webp({ quality: VARIANT_QUALITY, effort: VARIANT_EFFORT })
-          .toBuffer();
+        const resized = sharp(srcFs).resize({ width: v.width, withoutEnlargement: true });
+        const buf = v.format === "jpeg"
+          ? await resized.jpeg({ quality: VARIANT_QUALITY, mozjpeg: true }).toBuffer()
+          : await resized.webp({ quality: VARIANT_QUALITY, effort: VARIANT_EFFORT }).toBuffer();
         await fs.writeFile(outFs, buf);
       } catch (e) {
         // Surface but don't fail the whole build on a single bad source image.
@@ -94,5 +116,5 @@ export function createImageSizer(contentRoot) {
     return tasks.length;
   }
 
-  return { size, variants, writePendingVariants };
+  return { size, variants, socialImage, writePendingVariants };
 }

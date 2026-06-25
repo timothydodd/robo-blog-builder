@@ -2,7 +2,17 @@
 
 JSON-driven static blog generator with a bundled local editor. Content lives as JSON (+ Markdown) on disk, a React editor writes to it, a Node builder renders a static `site/`, and a configurable publish step puts it somewhere.
 
-Point it at your own content and publish wherever you like.
+It started as a way to **migrate off Ghost**: import a Ghost JSON export, keep your posts/pages/images/tags as plain files you own, edit them locally, and publish a fast static site anywhere. Ghost isn't required, though — point it at your own content and publish wherever you like.
+
+## Why this exists
+
+If you're running a [Ghost](https://ghost.org/) blog and want out from under a hosted CMS, this gives you a clean exit:
+
+1. Export your Ghost content as JSON.
+2. Run it through the setup wizard's **Ghost import** (or `npm run import`). It rewrites Ghost URLs, downloads your images, preserves Ghost's `kg-*` cards, and lands everything as JSON + Markdown under `content/`.
+3. Edit locally in the bundled editor, build a static site, and publish via git (or your own plugin).
+
+No database, no hosting lock-in — just files you own and a static `site/` you can host anywhere.
 
 ## Shape of things
 
@@ -124,7 +134,7 @@ First tag is primary. `feature_image` paths start with `/images/` and resolve to
 | --- | --- |
 | `build` | Render `content/` → `out/`. Clears out first. |
 | `dev` | Start the editor UI + Fastify API. Runs the setup wizard on first visit if `content/site.json` is missing. |
-| `preview` | `npx serve` over `out/` on `previewPort`. |
+| `preview` | In-process Fastify static server over `site/` on `previewPort`. |
 | `publish` | Run each publish plugin in sequence. |
 | `import-ghost [file]` | Import a Ghost JSON export into `content/`. Set `GHOST_SOURCE_URL` for image downloads. (Also available from the setup wizard.) |
 | `optimize-images` | Re-encode oversized raster images under `content/images/`. |

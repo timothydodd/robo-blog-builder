@@ -166,6 +166,7 @@ export async function build(config) {
       feature_image_width: featureSize ? featureSize.width : null,
       feature_image_height: featureSize ? featureSize.height : null,
       feature_image_srcset: featureSrcset,
+      og_image: p.feature_image ? await imageSizer.socialImage(p.feature_image) : null,
       subtitle: p.excerpt || null,
       excerpt: p.excerpt || buildExcerpt(p.content),
       reading_time: readingTime(p.content),
@@ -186,8 +187,12 @@ export async function build(config) {
       feature_image_width: featureSize ? featureSize.width : null,
       feature_image_height: featureSize ? featureSize.height : null,
       feature_image_srcset: featureSrcset,
+      og_image: p.feature_image ? await imageSizer.socialImage(p.feature_image) : null,
     };
   }));
+
+  // Site cover used as the og:image fallback (home, pages without a feature image).
+  const coverOgImage = site.cover_image ? await imageSizer.socialImage(site.cover_image) : null;
 
   // EBUSY/EACCES on Windows/WSL-NTFS when preview is serving the dir — subsequent writes overwrite in place.
   await fs.mkdir(SITE, { recursive: true });
@@ -259,7 +264,7 @@ export async function build(config) {
       pageTitle: site.meta_title || site.title,
       pageDescription: site.meta_description || site.description || "",
       canonicalPath,
-      ogImage: site.cover_image,
+      ogImage: coverOgImage,
       bodyClass: "home-template" + (i === 1 ? " is-home" : ""),
       jsonLd: i === 1 ? buildWebsiteJsonLd({ site, baseUrl }) : null,
     });
@@ -280,7 +285,7 @@ export async function build(config) {
       pageDescription: p.excerpt,
       canonicalPath,
       ogType: "article",
-      ogImage: p.feature_image,
+      ogImage: p.og_image,
       bodyClass: "post-template",
       articleMeta: {
         published_at: p.published_at,
@@ -301,7 +306,7 @@ export async function build(config) {
       pageTitle: `${pg.title} — ${site.title}`,
       pageDescription: pg.excerpt || site.description || "",
       canonicalPath,
-      ogImage: pg.feature_image || site.cover_image,
+      ogImage: pg.og_image || coverOgImage,
       bodyClass: "page-template",
       jsonLd: buildPageJsonLd({ site, page: pg, canonical: absoluteUrl(site.url, canonicalPath), baseUrl }),
     });
