@@ -14,6 +14,8 @@ If you're running a [Ghost](https://ghost.org/) blog and want out from under a h
 
 No database, no hosting lock-in — just files you own and a static `site/` you can host anywhere.
 
+For the backstory and a walkthrough of how this all came together, see [Building a static blog to replace Ghost](https://robododd.com/building-a-static-blog-to-replace-ghost/).
+
 ## Shape of things
 
 ```
