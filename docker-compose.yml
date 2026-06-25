@@ -1,0 +1,21 @@
+# Mount the host repo so content edits, plugin edits and config edits all
+# persist. Anonymous volumes on the node_modules dirs keep the containers'
+# installed deps intact even though the host dir gets mounted on top.
+
+services:
+  editor:
+    build: .
+    image: robo-blog-builder:latest
+    container_name: robo-blog-editor
+    ports:
+      - "5173:5173"   # Vite UI
+      - "5174:5174"   # Fastify API
+      - "4000:4000"   # static preview (npx serve)
+    environment:
+      HOST: 0.0.0.0
+      VITE_HOST: 0.0.0.0
+    volumes:
+      - ./:/app
+      - /app/node_modules
+      - /app/editor/node_modules
+    restart: unless-stopped

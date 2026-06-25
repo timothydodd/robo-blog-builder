@@ -1,0 +1,34 @@
+{
+  "title": "My Blog",
+  "description": "A static blog built with robo-blog-builder.",
+  "meta_title": "My Blog",
+  "meta_description": "A static blog built with robo-blog-builder.",
+  "url": "https://example.com",
+  "accent_color": "#3B82F6",
+  "icon": null,
+  "cover_image": null,
+  "logo": null,
+  "timezone": "America/New_York",
+  "locale": "en",
+  "twitter": null,
+  "facebook": null,
+  "author": {
+    "name": "Your Name",
+    "avatar": null,
+    "bio": null,
+    "url": "https://example.com"
+  },
+  "navigation": [
+    {
+      "url": "https://github.com/",
+      "label": "GitHub"
+    }
+  ],
+  "secondary_navigation": [
+    {
+      "url": "/about/",
+      "label": "About"
+    }
+  ],
+  "code_injection_head": ""
+}

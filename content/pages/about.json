@@ -1,0 +1,13 @@
+{
+  "title": "About this site",
+  "slug": "about",
+  "status": "published",
+  "published_at": "2026-01-01T00:00:00.000Z",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "created_at": "2026-01-01T00:00:00.000Z",
+  "feature_image": null,
+  "feature_image_alt": null,
+  "feature_image_caption": null,
+  "excerpt": null,
+  "content": "This is a sample About page created by robo-blog-builder. Edit or delete it from the editor.\n\nUse this page to tell readers who you are and what the site is about.\n\n### Getting started {#getting-started}\n\n- Write posts in the editor — they're saved as JSON + Markdown under `content/posts/`.\n- Drop images anywhere in the editor; they land under `content/images/`.\n- Click **Build site** to render everything to `/site/`, then **Start preview** to view it.\n\nThe [RSS feed](/rss.xml) is generated automatically."
+}

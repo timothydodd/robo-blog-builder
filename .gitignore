@@ -1,0 +1,8 @@
+node_modules/
+editor/node_modules/
+editor/dist/
+editor/tsconfig.tsbuildinfo
+site/
+content/drafts/
+*.log
+.DS_Store
